@@ -1,43 +1,34 @@
+# version: '3.8'
 
+# services:
+#   api:
+#     container_name: housing-api
+#     build: ./api
+#     ports:
+#       - "8000:8000"
+#     volumes:
+#       - ./api:/app        # Code changes update immediately
+#       - ./data:/data      # Shared folder for Database
+#     command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
+#   streamlit:
+#     container_name: housing-streamlit
+#     build: ./streamlit_app
+#     ports:
+#       - "8501:8501"
+#     depends_on:
+#       - api
+#     volumes:
+#       - ./streamlit_app:/app
+
+
+version: '3.8'
 services:
   api:
-    build:
-      context: ./api
-      dockerfile: Dockerfile
-    container_name: housing-api
-    # Use 'expose' instead of 'ports' to keep it internal only
-    expose:
-      - "8000"
-    volumes:
-      # Mount models folder for future model loading
-      - ./models:/app/models:ro
-    environment:
-      - PYTHONUNBUFFERED=1
-    networks:
-      - housing-network
-    restart: unless-stopped
-
+    build: ./api
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
   streamlit:
-    build:
-      context: ./streamlit
-      dockerfile: Dockerfile
-    container_name: housing-streamlit
-    # Only the Streamlit app is publicly accessible
-    ports:
-      - "8501:8501"
-    volumes:
-      # Mount data folder for future JSON schema loading
-      - ./data:/app/data:ro
-    environment:
-      - API_URL=http://api:8000
-      - PYTHONUNBUFFERED=1
-    networks:
-      - housing-network
-    depends_on:
-      api:
-        condition: service_healthy
-    restart: unless-stopped
-
-networks:
-  housing-network:
-    driver: bridge
+    build: ./streamlit_app
+    ports: ["8501:8501"]
+    depends_on: [api]
