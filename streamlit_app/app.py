@@ -1,88 +1,3 @@
-# import streamlit as st
-# import requests
-# import json
-
-# # PAGE CONFIG
-# st.set_page_config(page_title="CardioRisk Pro", layout="wide", page_icon="🫀")
-
-# # CSS Styling
-# st.markdown("""
-#     <style>
-#     .main { background-color: #f5f5f5; }
-#     .stButton>button { width: 100%; border-radius: 5px; height: 3em; background-color: #FF4B4B; color: white;}
-#     </style>
-# """, unsafe_allow_html=True)
-
-# st.title("🫀 CardioRisk Pro: AI-Powered Diagnostics")
-
-# # TABS
-# tab1, tab2 = st.tabs(["🏥 Patient Assessment", "📊 Model Info"])
-
-# with tab1:
-#     col1, col2 = st.columns([1, 2])
-    
-#     with col1:
-#         st.subheader("Patient Vitals")
-#         age = st.slider("Age", 20, 100, 50)
-#         sex = st.radio("Sex", ["Male", "Female"], horizontal=True)
-#         trestbps = st.number_input("Resting BP (mm Hg)", 90, 200, 120)
-#         chol = st.number_input("Cholesterol (mg/dl)", 100, 600, 200)
-#         thalch = st.slider("Max Heart Rate", 60, 220, 150)
-    
-#     with col2:
-#         st.subheader("Clinical Observations")
-#         c1, c2 = st.columns(2)
-#         with c1:
-#             cp = st.selectbox("Chest Pain Type", ["Typical Angina", "Atypical Angina", "Non-anginal Pain", "Asymptomatic"])
-#             fbs = st.selectbox("Fasting BS > 120 mg/dl", ["True", "False"])
-#             restecg = st.selectbox("Resting ECG", ["Normal", "ST-T Abnormality", "LV Hypertrophy"])
-#         with c2:
-#             exang = st.selectbox("Exercise Angina", ["True", "False"])
-#             oldpeak = st.number_input("ST Depression", 0.0, 10.0, 1.0)
-#             slope = st.selectbox("ST Slope", ["Upsloping", "Flat", "Downsloping"])
-#             ca = st.selectbox("Major Vessels (0-3)", ["0", "1", "2", "3"])
-#             thal = st.selectbox("Thal Status", ["Normal", "Fixed Defect", "Reversable Defect"])
-
-#         if st.button("Analyze Patient Risk"):
-#             # Prepare Payload
-#             payload = {
-#                 "age": age,
-#                 "sex": 1.0 if sex == "Male" else 0.0,
-#                 "cp": float(["Typical Angina", "Atypical Angina", "Non-anginal Pain", "Asymptomatic"].index(cp) + 1),
-#                 "trestbps": trestbps,
-#                 "chol": chol,
-#                 "fbs": 1.0 if fbs == "True" else 0.0,
-#                 "restecg": float(["Normal", "ST-T Abnormality", "LV Hypertrophy"].index(restecg)),
-#                 "thalch": thalch,
-#                 "exang": 1.0 if exang == "True" else 0.0,
-#                 "oldpeak": oldpeak,
-#                 "slope": float(["Upsloping", "Flat", "Downsloping"].index(slope) + 1),
-#                 "ca": float(ca),
-#                 "thal": float(["Normal", "Fixed Defect", "Reversable Defect"].index(thal) + 3)
-#             }
-            
-#             try:
-#                 # Talk to API container
-#                 response = requests.post("http://api:8000/predict", json=payload)
-#                 if response.status_code == 200:
-#                     data = response.json()
-                    
-#                     st.divider()
-#                     if data['label'] == "Heart Disease Detected":
-#                         st.error("## ⚠️ High Risk Detected")
-#                         st.markdown("**Immediate cardiology referral recommended.**")
-#                     else:
-#                         st.success("## ✅ Low Risk")
-#                         st.markdown("Patient profile is stable.")
-#                 else:
-#                     st.error(f"Server Error: {response.text}")
-#             except Exception as e:
-#                 st.error(f"Connection Error: {e}")
-
-# with tab2:
-#     st.info("Model: XGBoost Classifier | Trained on UCI Heart Disease Dataset")
-
-
 import streamlit as st
 import requests
 import pandas as pd
@@ -95,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# 2. ADVANCED MEDICAL THEME CSS (Forces visibility on all containers)
+# 2.CSS 
 st.markdown("""
     <style>
     /* 1. Main Medical Background (Clinical Sky Blue) */
